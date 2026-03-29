@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import emailjs from '@emailjs/browser'
+import toast from 'react-hot-toast'
 
 const Contact = () => {
   const formRef = useRef()
@@ -17,13 +18,13 @@ const Contact = () => {
       import.meta.env.VITE_EMAILJS_PUBLIC_KEY
     )
       .then(() => {
-        alert('Message sent successfully 🚀')
+        toast.success('Message sent successfully ')
 
         formRef.current.reset()
       })
       .catch((error) => {
         console.log(error)
-        alert('Failed to send message ❌')
+        toast.error('Failed to send message - please try again later.')
       })
       .finally(() => {
         setLoading(false)
@@ -46,8 +47,7 @@ const Contact = () => {
         </motion.h2>
 
         <div className="max-w-4xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12">
-
-{/* Left Side */}
+ 
 <motion.div
   initial={{ opacity: 0, x: -20 }}
   whileInView={{ opacity: 1, x: 0 }}
@@ -67,15 +67,14 @@ const Contact = () => {
     Feel free to reach out anytime — I usually respond within 24 hours.
   </p>
 
-  {/* Email Card */}
+ 
   <div className="flex items-center gap-4 p-4 bg-white dark:bg-gray-800 rounded-xl shadow-sm hover:shadow-md transition">
     
-    {/* Icon */}
+ 
     <div className="w-10 h-10 flex items-center justify-center rounded-full bg-blue-100 dark:bg-blue-900/30">
       📧
     </div>
-
-    {/* Text */}
+ 
     <div>
       <p className="text-sm text-gray-500 dark:text-gray-400">Email</p>
       <p className="font-medium text-gray-800 dark:text-white">

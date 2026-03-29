@@ -9,6 +9,7 @@ import Contact from './components/Contact'
 import Footer from './components/Footer'
 import Loading from './components/Loading'
 import CanvasCursor from './components/nurui/canvas-cursor'
+import { Toaster } from 'react-hot-toast'
 
 function AppContent() {
   const [isLoading, setIsLoading] = useState(true)
@@ -32,6 +33,7 @@ function AppContent() {
       animate={{ opacity: 1 }}
       className={`min-h-screen transition-colors duration-300 bg-gray-900}`}
     >
+      <Toaster  />
       <CanvasCursor />
       <Header />
       <Hero />
